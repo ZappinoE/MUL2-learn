@@ -1,4 +1,4 @@
-# MUL2 – Introduction and tutorials
+# MUL2 - Introduction and tutorials
 
 Public pages of MUL2, the finite element program based on the Carrera
 Unified Formulation (CUF), Politecnico di Torino, MUL2 group.
