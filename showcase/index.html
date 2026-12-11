@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUL2 Introduction</title>
+  <link rel="icon" type="image/png" href="img/mul2_logo.png">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="../tutorials/tutorials.css">
+  <link rel="stylesheet" href="../tutorials/special.css">
+  <script>try { if (localStorage.getItem('mul2.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* no storage */ }</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="nav" id="nav">
+      <div class="brand">
+        <a class="logo-badge" href="#intro" title="MUL2"><img class="logo-ink ink-white" src="img/mul2_logo_white.png" alt="MUL2"><img class="logo-ink ink-black" src="img/mul2_logo_black.png" alt="MUL2"></a>
+        <div class="brand-sub">Introduction to the CUF</div>
+      </div>
+      <nav id="nav-list"></nav>
+      <div class="nav-foot">
+        <a href="../index.html">&larr; Home</a> <a href="../tutorials/index.html">Tutorials</a>
+        <span>Drag: rotate &middot; wheel: zoom &middot; shift+drag: pan</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="head">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">&#9776;</button>
+        <div class="head-text">
+          <div class="kicker" id="sec-kicker"></div>
+          <h1 id="sec-title"></h1>
+          <p class="lead" id="sec-lead"></p>
+        </div>
+        <a class="logo-badge head-logo" href="#intro" title="MUL2"><img class="logo-ink ink-white" src="img/mul2_logo_white.png" alt="MUL2"><img class="logo-ink ink-black" src="img/mul2_logo_black.png" alt="MUL2"></a>
+        <button class="theme-btn" title="Light / dark theme"></button>
+      </header>
+      <section id="sec-body" class="body"></section>
+    </main>
+  </div>
+
+  <script src="data/shear_locking.js"></script>
+  <script src="data/rmvt_pagano.js"></script>
+  <script src="data/meyer.js"></script>
+  <script src="data/cuf_cbeam.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/refs.js"></script>
+  <script src="js/view3d.js"></script>
+  <script src="js/fem.js"></script>
+  <script src="js/sec_intro.js"></script>
+  <script src="js/sec_cuf.js"></script>
+  <script src="js/sec_elements.js"></script>
+  <script src="js/sec_kinematics.js"></script>
+  <script src="js/sec_plate.js"></script>
+  <script src="js/sec_fdk.js"></script>
+  <script src="js/sec_ndk.js"></script>
+  <script src="js/sec_assembly.js"></script>
+  <script src="js/sec_rmvt.js"></script>
+  <script src="js/sec_multiphysics.js"></script>
+  <script src="js/sec_analyses.js"></script>
+  <script src="js/sec_nonlinear.js"></script>
+  <script src="js/sec_materials.js"></script>
+  <script src="js/sec_versor.js"></script>
+  <script src="js/sec_shear.js"></script>
+  <script src="js/sec_curved.js"></script>
+  <script src="js/sec_shellnuc.js"></script>
+  <script src="js/sec_bcs.js"></script>
+  <script src="js/sec_fields.js"></script>
+  <script src="js/sec_post.js"></script>
+  <script>window.SP_BASE = '../tutorials/';</script>
+  <script src="../tutorials/special/data/index.js"></script>
+  <script src="../tutorials/js/special.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

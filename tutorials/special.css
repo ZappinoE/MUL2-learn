@@ -1,0 +1,115 @@
+/* MUL2 tutorials - the special sections (js/special.js), on top of
+   ../showcase/showcase.css and tutorials.css. The chapters are the HTML of
+   TOOLS/special_data.py: h2/h3 with a number, .eq (display math), tables,
+   figure.listing (code), .callout, details.sp-quiz, .sp-widget. */
+
+/* the list of the tutorials: the special sections first */
+.sp-list { margin-bottom: 26px; }
+.sp-list-head { margin: 4px 0 10px; }
+.sp-list-head p { margin: 4px 0 0; }
+.sp-card { position: relative; overflow: hidden; }
+.sp-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); }
+.sp-card .row > .tag { flex: 0 0 auto; margin-left: auto; }
+.sp-ico { flex: 0 0 auto !important; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+.nav-ico.sp-nav-ico { background: rgba(244, 114, 182, 0.16); color: #f472b6; font-size: 15px; }
+
+/* the chapter */
+.sp-intro { margin-bottom: 14px; }
+.sp-toc { margin: 4px 0; padding-left: 22px; }
+.sp-toc li { margin: 3px 0; }
+.sp-toc a { color: var(--text); text-decoration: none; }
+.sp-toc a:hover { color: var(--accent); }
+.sp-body { padding: 8px 30px 24px; font-size: 15px; line-height: 1.65; }
+.sp-body > p, .sp-body > ul, .sp-body > ol { max-width: 920px; }
+.sp-body h2 { margin: 26px 0 8px; font-size: 20px; font-weight: 650; padding-top: 6px; border-top: 1px solid var(--border); }
+.sp-body h2:first-child { border-top: 0; margin-top: 10px; }
+.sp-body h3 { margin: 18px 0 6px; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.sp-body h4 { margin: 14px 0 4px; font-size: 15px; }
+.sp-body h2 .no, .sp-body h3 .no { color: var(--accent); margin-right: 10px; font-family: var(--mono); font-size: 0.85em; }
+.sp-body p { margin: 8px 0; }
+.sp-body li { margin: 3px 0; }
+.sp-body a { color: var(--accent); }
+.sp-body strong { color: var(--text); }
+.sp-body math { font-size: 1.07em; }
+.sp-body .eq { display: flex; align-items: center; margin: 12px 0; max-width: 980px; overflow-x: auto; scroll-margin-top: 90px; }
+.sp-body .eqbody { flex: 1; text-align: center; padding: 4px 0; }
+.sp-body .eqno { width: 4em; text-align: right; color: var(--text-2); font-size: 13px; font-family: var(--mono); }
+.sp-body .sp-flash { background: rgba(250, 204, 21, 0.13); border-radius: 8px; transition: background 0.4s; }
+.sp-body a.ref { text-decoration: none; font-family: var(--mono); font-size: 0.9em; }
+.sp-body table { border-collapse: collapse; margin: 12px 0; font-size: 13.5px; max-width: 100%; }
+.sp-body table th, .sp-body table td { padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sp-body table th { color: var(--text-2); font-weight: 600; border-bottom: 1px solid var(--border-strong); }
+.sp-body table caption { caption-side: top; text-align: left; color: var(--text-2); font-size: 12.5px; padding-bottom: 4px; }
+.sp-body figure { margin: 14px 0; }
+.sp-body figure.listing figcaption { font-size: 12px; color: var(--text-2); background: var(--bg-input); border: 1px solid var(--border); border-bottom: 0; border-radius: 9px 9px 0 0; padding: 6px 12px; }
+.sp-body figure.listing figcaption code { background: none; padding: 0; }
+.sp-body pre.code { margin: 0; background: var(--bg-input); border: 1px solid var(--border); border-radius: 0 0 9px 9px; padding: 10px 14px; font: 12.5px/1.5 var(--mono); color: #c9d4ee; overflow-x: auto; white-space: pre; }
+html[data-theme="light"] .sp-body pre.code { color: #24304a; }
+.sp-body pre.code code { background: none; padding: 0; font-size: inherit; }
+.sp-body figure.fig { text-align: center; }
+.sp-body figure.fig svg { max-width: 100%; height: auto; color: var(--text); }
+.sp-body figure.fig figcaption { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+
+/* callouts and self-check questions */
+.sp-body .callout { border-left: 3px solid var(--accent); background: rgba(99, 140, 255, 0.07); border-radius: 0 9px 9px 0; padding: 8px 14px; margin: 14px 0; max-width: 940px; font-size: 14px; }
+.sp-body .callout .ctitle { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+.sp-body .callout.tip { border-left-color: var(--green); background: rgba(52, 211, 153, 0.07); }
+.sp-body .callout.tip .ctitle { color: var(--green); }
+.sp-body .callout.warning { border-left-color: var(--warm); background: rgba(245, 158, 66, 0.08); }
+.sp-body .callout.warning .ctitle { color: var(--warm); }
+.sp-body .callout.example .ctitle { color: var(--accent-2); }
+details.sp-quiz { margin: 12px 0; max-width: 940px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-input); }
+details.sp-quiz summary { cursor: pointer; padding: 9px 14px; list-style: none; font-size: 14.5px; }
+details.sp-quiz summary::-webkit-details-marker { display: none; }
+details.sp-quiz summary::after { content: 'show the answer ▾'; float: right; color: var(--text-3); font-size: 12px; margin-left: 12px; }
+details.sp-quiz[open] summary::after { content: 'hide ▴'; }
+details.sp-quiz .sp-q { display: inline-block; margin-right: 10px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(167, 139, 250, 0.2); color: var(--accent-2); }
+details.sp-quiz .sp-a { padding: 2px 14px 12px; color: var(--text-2); border-top: 1px dashed var(--border); margin: 0 10px; padding-top: 8px; }
+
+/* the call path of chapter 6 */
+.sp-flow { margin: 12px 0; display: flex; flex-direction: column; gap: 4px; max-width: 980px; }
+.sp-flow-row { display: flex; gap: 14px; align-items: baseline; padding: 6px 10px; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border); }
+.sp-flow-row a { font-family: var(--mono); font-size: 13px; font-weight: 600; flex: 0 0 auto; text-decoration: none; }
+.sp-flow-row span { color: var(--text-2); font-size: 13px; }
+.sp-flow-row.sub { margin-left: 26px; }
+.sp-flow-row.sub2 { margin-left: 52px; }
+.sp-flow-row.sub3 { margin-left: 78px; }
+
+/* widgets */
+.sp-widget { margin: 16px 0 18px; }
+.sp-widget .card { margin: 0; }
+.sp-widget .grid.stage { grid-template-columns: minmax(0, 1fr) 320px; }
+.sp-wgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.sp-wout { font-family: var(--mono); font-size: 12.5px; }
+.sp-mat { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 2px 14px; padding: 4px 10px; border-left: 2px solid var(--text-3); border-right: 2px solid var(--text-3); border-radius: 5px; font-family: var(--mono); font-size: 12.5px; text-align: right; }
+.sp-mats { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 8px 0; }
+.sp-mats > div { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.sp-mats .lbl { font-size: 12px; color: var(--text-2); }
+.sp-ok { color: var(--green); font-weight: 600; }
+.sp-bad { color: var(--red); font-weight: 600; }
+table.t td.num { font-family: var(--mono); text-align: right; }
+@media (max-width: 1100px) {
+  .sp-wgrid, .sp-widget .grid.stage, .sp-intro { grid-template-columns: minmax(0, 1fr); }
+  .sp-body { padding: 6px 16px 18px; }
+}
+
+/* a page of the capability showcase inside a chapter */
+.sp-page { margin: 22px 0 8px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
+.sp-page-head { max-width: 940px; margin-bottom: 10px; }
+.sp-page-head h3 { margin: 6px 0 4px; font-size: 19px; }
+.sp-page-head p { margin: 0; }
+.sp-page-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(34, 211, 238, 0.16); color: #22d3ee; }
+html[data-theme="light"] .sp-page-tag { color: #0e7490; }
+.sp-page-body > .grid, .sp-page-body > .card { margin-top: 12px; }
+
+/* the learning path of the Introduction */
+.sp-levels { display: flex; flex-direction: column; gap: 14px; }
+.sp-level { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+.sp-level-num { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff; background: var(--c, var(--accent)); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.sp-level h2 { margin: 2px 0 4px; font-size: 19px; }
+.sp-level p { margin: 0 0 8px; }
+.sp-level .sp-level-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
+.sp-level .sp-level-links a { color: var(--accent); text-decoration: none; }
+.sp-level .sp-level-links a:hover { text-decoration: underline; }
+.sp-level.soon { opacity: 0.6; }
+.nav-ico.sp-lvl { font-weight: 800; color: #fff; background: var(--c, var(--accent)); }

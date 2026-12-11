@@ -1,0 +1,50 @@
+/* MUL2 tutorials - on top of ../showcase/showcase.css */
+.tut-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 10px 24px; background: rgba(12, 18, 34, 0.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+html[data-theme="light"] .tut-bar { background: rgba(255, 255, 255, 0.94); }
+.tut-bar .logo-badge { padding: 4px 10px; }
+.tut-bar .logo-badge img { height: 34px; }
+.tut-bar-title { font-weight: 650; font-size: 17px; }
+.tut-bar nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.tut-bar nav a { color: var(--text-2); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+.tut-bar nav a:hover { background: var(--bg-hover); color: var(--text); }
+.tut-bar nav a.on { color: #fff; background: rgba(99, 140, 255, 0.2); }
+.tut-wrap { max-width: 1400px; margin: 0 auto; padding: 22px 24px 40px; }
+.tut-hero h1 { margin: 6px 0; }
+.tut-hero .lead { margin-bottom: 18px; }
+.tut-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.tut-card h2 { font-size: 18px; margin: 4px 0 0; }
+.tut-card .code { font-family: var(--mono); color: var(--accent); font-weight: 700; flex: 0 0 auto; }
+.tut-card .row > .tag { flex: 0 0 auto; margin-left: auto; }
+
+.tut-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.tut-title { flex: 1; min-width: 200px; }
+.tut-title h1 { margin: 0; font-size: 24px; }
+.tut-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+/* left menu: the examples, with the steps of the open one */
+.nav a.nav-item, .tut-top a.btn, .pager a.btn { text-decoration: none; }
+.tut-substeps { display: flex; flex-direction: column; gap: 2px; margin: -2px 0 8px 22px; padding-left: 10px; border-left: 2px solid var(--border-strong); }
+.tut-substeps .tut-step { padding: 5px 8px; font-size: 12.5px; }
+.tut-substeps .tut-step b { flex: 0 0 22px; height: 22px; font-size: 11px; }
+.tut-steps { position: sticky; top: 70px; display: flex; flex-direction: column; gap: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+.tut-step { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--text-2); text-decoration: none; font-size: 13px; line-height: 1.3; }
+.tut-step:hover { background: var(--bg-hover); color: var(--text); }
+.tut-step b { flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-input); border: 1px solid var(--border); font-size: 12px; color: var(--text); }
+.tut-step.done b { background: rgba(52, 211, 153, 0.25); border-color: rgba(52, 211, 153, 0.6); }
+.tut-step.on { background: rgba(99, 140, 255, 0.16); color: #fff; }
+.tut-step.on b { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tut-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tut-main .input-card { margin-top: 0; }
+.tut-stepname { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.canvas-wrap.tut3d { height: 440px; }
+.tut-resctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tut-resctl input[type=range] { width: 160px; }
+.tut-resctl .seg { flex: 0 1 auto; }
+.tut-run .row { align-items: center; }
+pre.tut-console { margin-top: 10px; border-top: 1px solid var(--border); border-radius: 9px; max-height: 240px; white-space: pre-wrap; }
+table.t.res td.mono { white-space: nowrap; }
+@media (max-width: 980px) {
+  .tut-bar { padding: 8px 12px; gap: 10px; }
+  .tut-bar-title { display: none; }
+  .tut-wrap { padding: 16px 16px 32px; }
+  .canvas-wrap.tut3d { height: 340px; }
+}

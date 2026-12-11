@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUL2</title>
+  <link rel="icon" type="image/png" href="showcase/img/mul2_logo.png">
+  <link rel="stylesheet" href="showcase/showcase.css">
+  <script>try { if (localStorage.getItem('mul2.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* no storage */ }</script>
+  <style>
+    body { min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #17244a 0%, #060a14 60%); }
+    html[data-theme="light"] body { background: radial-gradient(ellipse at 50% 0%, #dfe7fb 0%, #eef1f7 60%); }
+    html[data-theme="light"] .entry { background: linear-gradient(180deg, #ffffff, #f7f9fd); }
+    html[data-theme="light"] .entry:hover { box-shadow: 0 18px 50px rgba(20, 30, 60, 0.14); }
+    .home { max-width: 1320px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    .home .logo-badge img { height: 110px; }
+    .home > .theme-btn { position: fixed; top: 16px; right: 18px; }
+    .home h1 { font-size: clamp(26px, 4vw, 40px); margin: 22px 0 6px; text-align: center; }
+    .home .tagline { color: var(--text-2); text-align: center; max-width: 720px; margin: 0 0 36px; font-size: 16px; }
+    .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 860px; }
+    @media (max-width: 1240px) { .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .entry {
+      position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 22px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(23, 34, 60, 0.92), rgba(12, 18, 34, 0.92)); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; overflow: hidden;
+    }
+    .entry:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+    .entry::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+    .entry .ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+    .entry h2 { margin: 6px 0 0; font-size: 21px; letter-spacing: 0.4px; text-transform: uppercase; }
+    .entry p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.55; }
+    .entry ul { margin: 2px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; }
+    .entry .go { margin-top: auto; padding-top: 10px; color: var(--c); font-weight: 600; font-size: 14px; }
+    .status { margin-top: 30px; font-size: 13px; color: var(--text-3); display: flex; gap: 8px; align-items: center; }
+    .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-3); }
+    .status.ok .dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .foot { margin-top: auto; padding-top: 30px; font-size: 12px; color: var(--text-3); text-align: center; }
+    @media (max-width: 900px) { .entries { grid-template-columns: 1fr; } .home { padding-top: 28px; } }
+  </style>
+</head>
+<body>
+  <div class="home">
+    <button class="theme-btn" title="Light / dark theme"></button>
+    <span class="logo-badge"><img class="logo-ink ink-white" src="showcase/img/mul2_logo_white.png" alt="MUL2"><img class="logo-ink ink-black" src="showcase/img/mul2_logo_black.png" alt="MUL2"></span>
+    <h1>Carrera Unified Formulation, every theory in one code</h1>
+    <p class="tagline">Beams, plates, shells and solids with Taylor, Lagrange and hierarchical expansions, node- and field-dependent kinematics, multi-field and nonlinear analyses.</p>
+
+    <div class="entries">
+      <a class="entry" href="showcase/index.html#intro" style="--c:#a78bfa">
+        <span class="ico">&#9733;</span>
+        <h2>Introduction to MUL2</h2>
+        <p>What the program can do, with interactive pages: the formulation, the elements, the expansions, NDK and FDK, joints, mixed models, multi-field and nonlinear analyses.</p>
+        <ul><li>a one-minute animated tour</li><li>11 pages and 8 appendices</li><li>every feature with its input records</li></ul>
+        <span class="go">Start the introduction →</span>
+      </a>
+      <a class="entry" href="tutorials/index.html" style="--c:#34d399">
+        <span class="ico">&#128218;</span>
+        <h2>Tutorials</h2>
+        <p>The examples of the distribution, built file by file: what every record means, the model growing in 3D, the run and the results compared with the theory.</p>
+        <ul><li>17 examples: beams, plates, solids, laminates, mixed kinematics</li><li>buckling, transient, frequency response, nonlinear</li><li>thermal, piezoelectric, fuselage, sandwich with RMVT</li></ul>
+        <span class="go">Open the tutorials →</span>
+      </a>
+    </div>
+    <div class="foot">Politecnico di Torino · MUL2 group · public pages: the introduction and the tutorials, with the results packaged with every example</div>
+  </div>
+  <script>
+    // light / dark theme (the same key as the introduction and the tutorials)
+    (() => {
+      const root = document.documentElement, btn = document.querySelector('.theme-btn');
+      const label = () => { const l = root.dataset.theme === 'light'; btn.textContent = l ? '☾' : '☀'; btn.title = l ? 'Dark theme' : 'Light theme'; };
+      btn.addEventListener('click', () => {
+        const l = root.dataset.theme !== 'light';
+        if (l) root.dataset.theme = 'light'; else delete root.dataset.theme;
+        try { localStorage.setItem('mul2.theme', l ? 'light' : 'dark'); } catch (e) { /* no storage */ }
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>
