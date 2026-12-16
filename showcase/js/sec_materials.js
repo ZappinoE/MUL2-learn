@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix 1: materials and laminations.
+/* MUL2 capability showcase - appendix A1: materials and laminations.
 
    Material axes (T, L, Z) = rows of R = R_z(angle_z) R_y(angle_y) in the
    element frame (SRC/MATERIALS/mul2_material_rotations.for,

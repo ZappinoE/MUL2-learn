@@ -1,20 +1,19 @@
-/* MUL2 tutorials - the special sections.
+/* MUL2 Introduction - the chapters of the learning path.
 
-   A special section is a short course on one theme, in chapters:
+   Every level of the path (special/data/index.js: SP_LEVELS, SP_INDEX)
+   holds one or more sections of chapters:
      #sp/<id>/<k>   chapter k of section <id>
-   The list (special/data/index.js) is loaded with the page; the chapters
-   of a section (special/data/<id>.js, HTML with MathML, written by
-   TOOLS/special_data.py from the Markdown sources in special/src/<id>)
-   and the scripts of its widgets are loaded when the section is opened.
-   A widget is a <div class="sp-widget" data-w="name"> of a chapter,
-   filled by SP_WIDGETS[name](element, context); it may return a
-   function that stops it when the page changes. A <div class="sp-page"
-   data-p="id"> shows the page "id" of the capability showcase
+   The chapters of a section (special/data/<id>.js, HTML with MathML,
+   written by TOOLS/special_data.py from the Markdown sources in
+   special/src/<id>) and the scripts of its widgets are loaded when the
+   section is opened. A widget is a <div class="sp-widget" data-w="name">
+   of a chapter, filled by SP_WIDGETS[name](element, context); it may
+   return a function that stops it when the page changes. A <div
+   class="sp-page" data-p="id"> shows the page "id" of the Introduction
    (SC.sections) inside the chapter.
 
-   The same file renders the learning path of the Introduction
-   (showcase/index.html): there window.SP_BASE = '../tutorials/' locates
-   the data, and the sections with a "path" level are listed by level. */
+   The page is showcase/index.html: window.SP_BASE = '../tutorials/'
+   locates the data, and showcase/js/main.js draws the menu. */
 'use strict';
 
 (function () {
@@ -22,9 +21,6 @@
   const INDEX = window.SP_INDEX || [];
   const LEVELS = window.SP_LEVELS || [];
   const BASE = window.SP_BASE || '';
-  // the special sections of the tutorials: not the levels of the path,
-  // unless they are marked for both
-  const TUT = INDEX.filter((s) => s.path == null || s.tutorials);
   const meta = (id) => INDEX.find((s) => s.id === id);
   const data = (id) => (window.SP_DATA || {})[id];
   window.SP_WIDGETS = window.SP_WIDGETS || {};
@@ -107,33 +103,6 @@
       rows.map((r) => h('tr', r.map((x) => h('td', { html: String(x) })))));
   }
 
-  /* ------------------------------------------------------------ list and menu */
-  function card(m) {
-    return h('a.card.pick.tut-card.sp-card', { href: `#sp/${m.id}/0`, style: `--c: ${m.color || 'var(--accent)'}` },
-      h('div.row', h('span.sp-ico', m.icon || '★'), h('span.tag.b', m.level || '')),
-      h('h2', m.title), h('p.muted', m.short || ''),
-      h('div.small.muted', `${m.chapters.length} chapters: ` + m.chapters.map((c) => c.title).join(' · ')));
-  }
-  function list() {
-    if (!TUT.length) return null;
-    return h('div.sp-list',
-      h('div.sp-list-head', h('div.kicker', 'Special sections'), h('p.muted', 'Short courses on one theme: the theory from the linear analysis onwards, how MUL2 implements it, how to use it, and the benchmarks of the validation.')),
-      h('div.cards', TUT.map(card)));
-  }
-  function menu(navList, id, k) {
-    if (!TUT.length) return;
-    navList.append(h('div.nav-group', 'Special sections'));
-    TUT.forEach((m) => {
-      const on = m.id === id;
-      navList.appendChild(h('a.nav-item' + (on ? '.active' : ''), { href: `#sp/${m.id}/${on ? k : 0}` },
-        h('span.nav-ico.sp-nav-ico', m.icon || '★'), h('span.nav-txt', h('b', m.title), h('span', m.kicker || 'Special section'))));
-      if (on) {
-        navList.appendChild(h('div.tut-substeps', m.chapters.map((c, q) =>
-          h('a.tut-step' + (q === k ? '.on' : q < k ? '.done' : ''), { href: `#sp/${m.id}/${q}` }, h('b', String(q + 1)), c.title))));
-      }
-    });
-  }
-
   /* ------------------------------------------------------------ a chapter */
   let pendingAnchor = null;
   /* opts: top (false: the page has its own title bar), back {href, label}
@@ -144,12 +113,12 @@
     const n = m.chapters.length;
     k = Math.max(0, Math.min(n - 1, k));
     const C = D.chapters[k];
-    const back = opts.back || { href: '#', label: 'All tutorials' };
+    const back = opts.back || { href: '#path', label: 'The learning path' };
     const after = opts.after || back;
     root.innerHTML = '';
     const top = opts.top === false ? null : h('div.tut-top',
       h('a.btn', { href: back.href }, '← ' + back.label),
-      h('div.tut-title', h('div.kicker', `${m.kicker || 'Special section'} · chapter ${k + 1} of ${n}`), h('h1', C.title)));
+      h('div.tut-title', h('div.kicker', `${m.kicker || m.title} · chapter ${k + 1} of ${n}`), h('h1', C.title)));
     const body = h('div.card.sp-body', { html: C.html });
     const intro = k === 0 ? h('div.grid.two.sp-intro',
       h('div.card', h('h3', 'What you will learn'), h('ul', (m.learn || []).map((t) => h('li', t))),
@@ -206,7 +175,7 @@
   }
 
   window.TUT_SPECIAL = {
-    INDEX, LEVELS, TUT, list, menu, show, load, chart, table, meta,
+    INDEX, LEVELS, show, load, chart, table, meta,
     has: (id) => !!meta(id),
     chapters: (id) => meta(id).chapters.length,
     loaded: (id) => !!data(id),

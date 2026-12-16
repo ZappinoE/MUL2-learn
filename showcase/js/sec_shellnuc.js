@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix: the shell nucleus, step by step.
+/* MUL2 capability showcase - page of Level 2: the shell nucleus, step by step.
 
    Theoretical Guide, chapters "Curved elements: geometry and the covariant
    nucleus" and "Doubly curved shells": reference surface in lines of

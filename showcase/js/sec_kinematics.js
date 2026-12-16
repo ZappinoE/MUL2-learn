@@ -240,7 +240,7 @@
           { name: 'VERSORS.dat', text: '1\n\nVERSOR 1   0 0 1', hl: [3], note: 'The versor gives the local z of the section (up); x = y × z.' },
           { name: 'EXP_MESH_01.dat', text: mnodes.join('\n'), hl: meshHl, note: st.family === 'TE' ? 'For a Taylor expansion the section mesh is only the integration domain (and the points for loads and constraints): F<sub>τ</sub> are the monomials.' : 'Section nodes, local coordinates x, 0, z measured from the axis. Highlighted: the node of the selected term.' },
           { name: 'EXP_CONN_01.dat', text: cells.join('\n'), hl: connHl, note: st.family === 'HLE' ? '<code>HQ4 id lamination v1 v2 v3 v4 p</code>: the last number is the order of the cell; side and internal modes have no nodes.' : `<code>${topo} id lamination nodes…</code> in the node order of the element (page 2).` },
-          { name: 'LAMINATION.dat', text: lam, hl: st.sec === 'lam' ? [4] : [], note: 'The lamination of every sub-element: material and two angles (Appendix 1).' },
+          { name: 'LAMINATION.dat', text: lam, hl: st.sec === 'lam' ? [4] : [], note: 'The lamination of every sub-element: material and two angles (Appendix A1, Materials and laminations).' },
         ]);
       }
 

@@ -2,7 +2,8 @@
 
    #             the list of the tutorials
    #<id>/<k>     step k of the tutorial of example <id>
-   #sp/<id>/<k>  chapter k of the special section <id> (js/special.js)
+   #sp/<id>/<k>  a chapter of the learning path: it lives in the
+                 Introduction (showcase/index.html), where it is opened
    The model is rebuilt from the real input files of the example (TM.parse)
    and drawn up to the layers of the step; the last steps show the run and
    the results (packaged by TOOLS/tutorial_data.py, or computed live when
@@ -71,14 +72,10 @@
   /* ------------------------------------------------------------ list */
   function showList() {
     root.innerHTML = '';
-    const SP = window.TUT_SPECIAL;
     root.append(
-      h('div.tut-hero', h('h1', 'Tutorials'),
-        h('p.lead', 'Special sections on one theme, then one tutorial for every example of the distribution.')),
-      SP ? SP.list() : '',
-      h('div.kicker', { style: { margin: '4px 0 10px' } }, 'Tutorials on the examples'),
-      h('div.tut-hero.sp-sub',
-        h('p.lead', 'Each tutorial builds one example of the distribution file by file, in the order a model is written: what every record means, the model growing in 3D, then the run and the results compared with the theory. The files are the real ones (examples folder of the distribution).')),
+      h('div.tut-hero', h('h1', 'Tutorials on the examples'),
+        h('p.lead', 'Each tutorial builds one example of the distribution file by file, in the order a model is written: what every record means, the model growing in 3D, then the run and the results compared with the theory. The files are the real ones (examples folder of the distribution).'),
+        h('p.small.muted', { html: 'The theory behind the examples, from the finite element method to the nonlinear analysis and the process simulation, is in the <a href="../showcase/index.html#path">learning path of the Introduction</a>.' })),
       h('div.cards', INDEX.map((e) => {
         const t = TXT[e.id] || {};
         return h('a.card.pick.tut-card', { href: `#${e.id}/0` },
@@ -494,11 +491,10 @@
   const navEl = document.getElementById('nav'), navList = document.getElementById('nav-list');
   SC.resizableNav(navEl, 'mul2.tutNavW');
   document.getElementById('nav-toggle').addEventListener('click', () => navEl.classList.toggle('open'));
-  function drawMenu(id, k, spId) {
+  function drawMenu(id, k) {
     navList.innerHTML = '';
-    const all = h('a.nav-item' + (id || spId ? '' : '.active'), { href: '#' }, h('span.nav-ico', '☰'), h('span.nav-txt', h('b', 'All tutorials'), h('span', 'The special sections and the examples')));
+    const all = h('a.nav-item' + (id ? '' : '.active'), { href: '#' }, h('span.nav-ico', '☰'), h('span.nav-txt', h('b', 'All tutorials'), h('span', 'One tutorial for every example')));
     navList.append(all);
-    if (window.TUT_SPECIAL) window.TUT_SPECIAL.menu(navList, spId, k);
     navList.append(h('div.nav-group', 'Examples'));
     INDEX.forEach((e) => {
       const t = TXT[e.id] || {}, on = e.id === id;
@@ -515,14 +511,10 @@
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; }
     const m = /^#([\w]+)\/(\d+)$/.exec(location.hash);
-    const sp = /^#sp\/([\w-]+)\/(\d+)$/.exec(location.hash), SP = window.TUT_SPECIAL;
-    if (sp && SP && SP.has(sp[1])) {
-      const k = Math.min(SP.chapters(sp[1]) - 1, +sp[2]), mine = ++routeId;
-      drawMenu(null, k, sp[1]);
-      if (!SP.loaded(sp[1])) { root.innerHTML = ''; root.append(h('div.note', 'Loading the section…')); }
-      SP.load(sp[1]).then(() => {
-        if (mine === routeId) cleanup = SP.show(root, sp[1], k);
-      }).catch((err) => { root.innerHTML = ''; root.append(h('div.note.bad', 'The section could not be loaded: ' + err.message)); });
+    // the chapters of the path (old links to the special sections)
+    if (/^#sp\//.test(location.hash)) {
+      location.replace('../showcase/index.html' + location.hash);
+      return;
     } else if (m && INDEX.some((e) => e.id === m[1])) {
       const k = Math.min(STEPS.length - 1, +m[2]), mine = ++routeId;
       drawMenu(m[1], k);

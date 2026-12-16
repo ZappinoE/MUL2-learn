@@ -246,7 +246,7 @@
           { name: 'NODES.dat', text: nodes.join('\n'), hl: /TE \d$/, note: `<code>TE ${st.N}</code>: the expansion F_τ (${M.T} monomials). Change it and the matrix above changes size, the formula does not.` },
           { name: 'CONNECTIVITY.dat', text: ['1', '', `${st.el} 1   ${Array.from({ length: nn }, (_, q) => q + 1).join(' ')}   1  1`].join('\n'), hl: [3], note: `<code>${st.el}</code>: the structural functions N_i; the last number points to the section files EXP_*_01.` },
           { name: 'EXP_MESH_01.dat', text: ['4', '', '1  -0.5 0.0 -0.5', '2   0.5 0.0 -0.5', '3   0.5 0.0  0.5', '4  -0.5 0.0  0.5'].join('\n'), hl: [], note: 'The section domain over which the expansion integrals E are computed.' },
-          { name: 'EXP_CONN_01.dat', text: ['1', '', 'Q4 1  1   1 2 3 4'].join('\n'), hl: [3], note: 'One Q4 sub-element with lamination 1 (material and angles: Appendix 1).' },
+          { name: 'EXP_CONN_01.dat', text: ['1', '', 'Q4 1  1   1 2 3 4'].join('\n'), hl: [3], note: 'One Q4 sub-element with lamination 1 (material and angles: Appendix A1, Materials and laminations).' },
           { name: 'ANALYSIS.dat', text: ['101', '', '1 modes', '', 'MITC', 'MITC', 'NONE', 'POISSON NONE'].join('\n'), hl: [8], note: 'The matrix of this page uses the three-dimensional law; by default MUL2 condenses it for TE 0 and TE 1 (Poisson correction).' },
         ]);
       }

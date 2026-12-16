@@ -73,7 +73,7 @@
           { name: 'KINEMATICS.dat', text: ['1', '', kin, '', '!          u  v  w    T  P    B      σzz σxz σyz'].join('\n'), hl: [3], note: 'Nine tokens per kinematic: u v w T P B σzz σxz σyz. Each field may have its own expansion (page 5).' },
           { name: 'NODES.dat', text: ['9', '', '1  0.0 0.0 0.0  1', '2  0.5 0.0 0.0  1', '…'].join('\n'), hl: [3, 4], note: 'With KINEMATICS.dat the nodes carry the kinematic id instead of the TE/LE token.' },
           { name: 'MATERIAL.dat', text: mat.join('\n'), hl: matHl, note: 'Header: number of materials, number of records. The coupling records refer to the material id (PZT-5H-like data in the piezoelectric case).' },
-          { name: 'BC.dat', text: [String(bc.length), ''].concat(bc).join('\n'), hl: bcHl, note: 'Electrodes are planes of prescribed potential; heat loads act on the exposed skin (Appendix 4).' },
+          { name: 'BC.dat', text: [String(bc.length), ''].concat(bc).join('\n'), hl: bcHl, note: 'Electrodes are planes of prescribed potential; heat loads act on the exposed skin (Level 4, Constraints and loads).' },
           ...(st.S ? [{ name: 'CONNECTIVITY.dat', text: conn.join('\n'), hl: [3], note: 'RMVT elements are marked in the connectivity (page 8).' }] : []),
         ]);
       }

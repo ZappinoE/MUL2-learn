@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix 3: curved beams and shells.
+/* MUL2 capability showcase - page of Level 2: curved beams and shells.
 
    Two shells share an edge: S4 flat facets or S9 curved (cylindrical)
    panels. The geometry of an element

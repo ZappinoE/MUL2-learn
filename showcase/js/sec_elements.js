@@ -63,7 +63,7 @@
         input.set([
           { name: 'CONNECTIVITY.dat', text: conn.join('\n'), hl: [3], note: `<code>${e} id node_1 … node_${nodes.length} versor section</code>; the node ids follow the order of the figure: ${I.order}.` },
           { name: 'NODES.dat', text: nt.join('\n'), hl: [st.node + 3], note: `Highlighted: node ${st.node + 1}, the one whose N<sub>i</sub> is drawn. ${I.dim === 3 ? 'Solid nodes use the trivial expansion (EXP_CONN: <code>S1 1 1 1</code>).' : 'The token after the coordinates is the expansion of the node (pages 3 and 4).'}` },
-          { name: 'ANALYSIS.dat', text: an.join('\n'), hl: [shearLine + 2], note: 'Records 3, 4, 5: the treatment of the shear locking of beams, plates and solids (NONE, REDI, SELI, MITC; Appendix 2).' },
+          { name: 'ANALYSIS.dat', text: an.join('\n'), hl: [shearLine + 2], note: 'Records 3, 4, 5: the treatment of the shear locking of beams, plates and solids (NONE, REDI, SELI, MITC; Level 1, Locking of thin structures).' },
         ]);
       }
 

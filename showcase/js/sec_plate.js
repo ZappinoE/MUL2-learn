@@ -229,7 +229,7 @@
           h('div.formula', { html: `u<sub>k</sub>(x,y,z) = Σ<sub>i</sub> Σ<sub>τ</sub> N<sub>i</sub>(x,y) F<sub>τ</sub>(z) u<sub>kτi</sub>; &nbsp;shown: u<sub>${st.comp}</sub> = ${st.mode === 'basis' ? `<span class="hl2">N${SC.sub(st.node + 1)}</span> · ` : ''}<span class="hl">${t.label}</span>` }),
           h('div.stats', SC.stat(T, 'terms T'), SC.stat(3 * T, 'DOF per node'), SC.stat(27 * T, 'DOF of the Q9 element')),
           h('p', classic),
-          h('div.note', 'The same thickness expansions are used by the shells (S4, S9, S16): the thickness is the extent of the 1D expansion mesh, measured along the nodal director (Appendix 3).'));
+          h('div.note', 'The same thickness expansions are used by the shells (S4, S9, S16): the thickness is the extent of the 1D expansion mesh, measured along the nodal director (Level 2, Curved beams and shells).'));
       }
 
       function updateInput() {
@@ -247,7 +247,7 @@
           { name: 'VERSORS.dat', text: '1\n\nVERSOR 1   1 0 0', hl: [3], note: 'For a plate the versor is the local x in the plane (the 0° direction of the plies).' },
           { name: 'EXP_MESH_01.dat', text: mesh.join('\n'), hl: meshHl, note: 'Thickness nodes: x = y = 0, z measured along the normal from the mid-surface (bottom to top).' },
           { name: 'EXP_CONN_01.dat', text: conn.join('\n'), hl: connHl, note: st.family === 'HLE' ? '<code>HB2 id lamination v1 v2 p</code>: one hierarchical line per layer.' : `<code>${topo} id lamination nodes…</code>: one sub-element per ply, bottom to top.${st.family === 'TE' ? ' For Taylor the lines are the integration domain of the plies.' : ''}` },
-          { name: 'LAMINATION.dat', text: st.lam ? '2\n\nLAM2  1  1  0.0   0.0\nLAM2  2  1  0.0  90.0' : '1\n\nLAM2  1  1  0.0  0.0', hl: st.lam ? [4] : [], note: 'angle_z = 90 turns the fibres of the ply from local y to local x (Appendix 1).' },
+          { name: 'LAMINATION.dat', text: st.lam ? '2\n\nLAM2  1  1  0.0   0.0\nLAM2  2  1  0.0  90.0' : '1\n\nLAM2  1  1  0.0  0.0', hl: st.lam ? [4] : [], note: 'angle_z = 90 turns the fibres of the ply from local y to local x (Appendix A1, Materials and laminations).' },
         ]);
       }
 

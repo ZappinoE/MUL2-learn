@@ -341,14 +341,13 @@ window.SP_INDEX = [
  {
   "order": 1,
   "path": 5,
-  "tutorials": true,
   "title": "Nonlinear analysis",
-  "kicker": "Special section · analysis 108",
+  "kicker": "Level 5",
   "short": "From the linear static analysis to large displacements: Green strain, tangent matrix, Newton–Raphson, displacement control and arc length, how MUL2 does it and how to use it, with the benchmarks of the validation.",
-  "level": "Master",
-  "icon": "∿",
+  "level": "Level 5",
+  "icon": "5",
   "color": "#f472b6",
-  "prerequisites": "The linear static analysis (101) and the tutorials 1–4: the CUF expansion, the element matrices, K u = F.",
+  "prerequisites": "Level 1 and the linear static analysis of Level 4 (101): the CUF expansion, the element matrices, K u = F.",
   "learn": [
    "why and when the linear analysis is not enough",
    "Green–Lagrange strain, second Piola–Kirchhoff stress, total Lagrangian form",

@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix: spatial fields (FIELDS.dat).
+/* MUL2 capability showcase - appendix A3: spatial fields (FIELDS.dat).
 
    A field is F(x, y, z) = sum of terms (SRC/MODEL/mul2_fields.for,
    EVALUATE_FIELD; the words are read by SRC/IO/read_fields.for). A record

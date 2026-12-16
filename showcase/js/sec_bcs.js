@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix 4: boundary conditions and loads.
+/* MUL2 capability showcase - page of Level 4: boundary conditions and loads.
 
    An editor of BC.dat on a cantilever beam (2 B3 elements, Q9 section of
    0.8 x 1.0). Every record is parsed and applied with the rules of the

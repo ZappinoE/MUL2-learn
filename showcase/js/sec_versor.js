@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix: the versor and the element frame.
+/* MUL2 capability showcase - appendix A2: the versor and the element frame.
 
    User Guide, "Reference systems in practice":
      beam:  y = axis (first -> last node), z = versor without its component
@@ -68,7 +68,7 @@
               h('tr', h('td', 'solid'), h('td', 'Y'), h('td', 'Z'), h('td', 'X (the versor is ignored)'))),
             h('ul', h('li', { html: 'Beam: the <b>section</b> of EXP_MESH is written in (x, z): put the height along z, choose the versor along the height.' }),
               h('li', { html: 'Plate: the <b>thickness</b> coordinate is z, positive on the side of the normal (top); the last ply of EXP_CONN is the top one.' }),
-              h('li', { html: 'Material: with zero angles L (fibre) = local y, T = x, Z = z: the versor also fixes the 0° fibre direction (Appendix: materials).' }),
+              h('li', { html: 'Material: with zero angles L (fibre) = local y, T = x, Z = z: the versor also fixes the 0° fibre direction (Appendix A1, Materials and laminations).' }),
               h('li', { html: 'Outputs: <code>LOC</code> stresses are in this frame; displacements are always global.' }))),
           h('div.card', h('h3', 'Beam recipes (User Guide, Table 4.2)'),
             h('table.t', h('tr', h('th', 'Axis'), h('th', 'Versor'), h('th', 'x'), h('th', 'y'), h('th', 'z')),

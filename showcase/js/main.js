@@ -1,16 +1,21 @@
-/* MUL2 Introduction - navigation of the learning path (one page at a time, #hash).
+/* MUL2 Introduction - navigation (one page at a time, #hash).
 
-   The Introduction is a path in levels (SP_LEVELS): every level holds
-   one or more sections of chapters, written in Markdown and rendered by
-   tutorials/js/special.js (TUT_SPECIAL). A chapter can show an
-   interactive page of this folder (SC.sections) inside its text.
-     #intro         the showcase of the CUF on an airliner (the start page,
-                    outside the levels)
-     #path          the map of the levels
+   The Introduction has four parts, in this order:
+     Start          the showcase of the CUF on an airliner (#intro, the
+                    start page) and the map of the path (#path)
+     Levels 0-6     the learning path (SP_LEVELS): every level holds one
+                    or more sections of chapters, written in Markdown and
+                    rendered by tutorials/js/special.js (TUT_SPECIAL). A
+                    chapter can show an interactive page of this folder
+                    (SC.sections) inside its text.
+     Appendices     reference pages, consulted from the chapters
+                    (APPENDICES)
+     Showcase       complete applications of MUL2 (SHOWCASES)
+   Routes:
+     #intro, #path
      #sp/<id>/<k>   chapter k of the section <id>
-     #<page>        an interactive page: shown alone when no chapter
-                    contains it (the appendices), otherwise the chapter
-                    that contains it is opened */
+     #<page>        an appendix or a showcase; a page that a chapter
+                    contains opens that chapter */
 'use strict';
 
 (function (SC) {
@@ -28,14 +33,26 @@
   };
   let unmount = null;
 
-  // the chapter that shows each interactive page; the others are appendices
+  // the reference pages and the applications, in their order
+  const APPENDICES = ['materials', 'versor', 'fields', 'cure802'];
+  const SHOWCASES = ['sensor', 'heater', 'radome'];
+
+  // the chapter that shows each interactive page
   const pageHome = {};
   PATH.forEach((s) => s.chapters.forEach((c, k) => (c.pages || []).forEach((p) => {
     if (!pageHome[p]) pageHome[p] = { id: s.id, k };
   })));
   const INTRO = SC.sections.find((s) => s.id === 'intro');
-  const appendices = SC.sections.filter((s) => !pageHome[s.id] && s !== INTRO);
-  appendices.forEach((s, k) => { s.num = 'A' + (k + 1); });
+  const byId = (ids) => ids.map((id) => SC.sections.find((s) => s.id === id)).filter(Boolean);
+  const showcases = byId(SHOWCASES);
+  // a page in no chapter and in no list is not lost: it is shown as an
+  // appendix (and reported, so that it can be placed)
+  const listed = byId(APPENDICES);
+  const appendices = listed.concat(SC.sections.filter((s) => s !== INTRO &&
+    !pageHome[s.id] && !APPENDICES.includes(s.id) && !SHOWCASES.includes(s.id)));
+  appendices.slice(listed.length).forEach((s) => console.warn('MUL2 Introduction: page "' + s.id + '" is in no chapter, appendix or showcase list'));
+  appendices.forEach((s, k) => { s.num = 'A' + (k + 1); s.part = 'Appendix'; s.group = appendices; });
+  showcases.forEach((s, k) => { s.num = 'S' + (k + 1); s.part = 'Showcase'; s.group = showcases; });
   const level = (L) => LEVELS.find((l) => l.level === L) || { level: L, title: 'Level ' + L };
 
   function setHead(kicker, title, lead) {
@@ -69,11 +86,14 @@
         }
       });
     });
-    if (appendices.length) {
-      list.append(h('div.nav-group', 'Appendices'));
-      appendices.forEach((s) => list.append(h('a.nav-item' + (s.id === cur.page ? '.active' : ''), { href: '#' + s.id },
-        h('span.nav-ico.appx', s.num), h('span.nav-txt', h('b', s.title), h('span', s.sub)))));
-    }
+    pageGroup('Appendices', appendices, cur);
+    pageGroup('Showcase', showcases, cur);
+  }
+  function pageGroup(title, pages, cur) {
+    if (!pages.length) return;
+    list.append(h('div.nav-group', title));
+    pages.forEach((s) => list.append(h('a.nav-item' + (s.id === cur.page ? '.active' : ''), { href: '#' + s.id },
+      h('span.nav-ico.appx', s.num), h('span.nav-txt', h('b', s.title), h('span', s.sub)))));
   }
 
   /* ------------------------------------------------------------ the map of the levels */
@@ -89,6 +109,13 @@
           secs.length ? secs.map((s) => h('div.sp-level-links', s.chapters.map((c, q) => h('a', { href: `#sp/${s.id}/${q}` }, `${q + 1}. ${c.title}`))))
             : h('div.small.muted', 'In preparation.')));
     })));
+    const pagesCard = (sign, color, title, text, pages) => pages.length ? h('div.sp-levels', { style: { marginTop: '14px' } },
+      h('div.card.sp-level', h('div.sp-level-num', { style: `--c: ${color}` }, sign),
+        h('div', h('h2', title), h('p.muted', text),
+          h('div.sp-level-links', pages.map((s) => h('a', { href: '#' + s.id }, `${s.num} ${s.title}`)))))) : '';
+    body.append(
+      pagesCard('A', '#94a3b8', 'Appendices', 'Reference pages, opened from the chapters when a detail is needed.', appendices),
+      pagesCard('S', '#f43f5e', 'Showcase', 'Complete applications of MUL2, from the model to the comparison with the experiments.', showcases));
     const guides = h('div.card', { style: { marginTop: '14px' } }, h('h3', 'Further reading'),
       h('p.small.muted', { html: 'E. Carrera, M. Cinefra, M. Petrolo, E. Zappino, <i>Finite Element Analysis of Structures through Unified Formulation</i>, Wiley, 2014: the chapters of each level refer to it. The Theoretical, User and Implementation guides of MUL2 (folder DOC) give the complete derivations and the input reference.' }));
     body.append(guides);
@@ -126,16 +153,16 @@
     }).catch((err) => { body.innerHTML = ''; body.append(h('div.note.bad', err.message)); });
   }
 
-  /* ------------------------------------------------------------ an interactive page alone */
+  /* ------------------------------------------------------------ an appendix or a showcase */
   function showPage(s) {
     drawMenu({ page: s.id });
-    setHead('Appendix ' + s.num.slice(1) + ' · ' + s.kicker, s.title, s.lead);
+    setHead(s.part + ' ' + s.num + ' · ' + s.kicker, s.title, s.lead);
     unmount = s.mount(body) || null;
-    const k = appendices.indexOf(s);
-    const prev = appendices[k - 1], next = appendices[k + 1];
+    const k = s.group.indexOf(s);
+    const prev = s.group[k - 1], next = s.group[k + 1];
     body.appendChild(h('div.pager',
       prev ? h('a.btn', { href: '#' + prev.id }, '← ' + prev.num + ' ' + prev.title) : h('a.btn', { href: '#path' }, '← The learning path'),
-      next ? h('a.btn.primary', { href: '#' + next.id }, next.num + ' ' + next.title + ' →') : h('span')));
+      next ? h('a.btn.primary', { href: '#' + next.id }, next.num + ' ' + next.title + ' →') : h('a.btn', { href: '#path' }, 'The learning path')));
   }
 
   function route() {
@@ -148,7 +175,7 @@
     if (m && SP.has(m[1])) showChapter(m[1], +m[2]);
     else if (INTRO && (hash === '' || hash === 'intro')) showIntro();
     else if (pageHome[hash]) { location.replace(`#sp/${pageHome[hash].id}/${pageHome[hash].k}`); return; }
-    else if (appendices.find((s) => s.id === hash)) showPage(appendices.find((s) => s.id === hash));
+    else if (appendices.concat(showcases).find((s) => s.id === hash)) showPage(appendices.concat(showcases).find((s) => s.id === hash));
     else showPath();
     window.scrollTo(0, 0);
   }

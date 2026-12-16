@@ -1,4 +1,4 @@
-/* MUL2 capability showcase - appendix 5: post-processing.
+/* MUL2 capability showcase - page of Level 4: post-processing.
 
    POSTPROCESSING.dat (User Guide, Input reference) and the outputs
    (Output reference): field grids PARA / VTU / GMSH with the subdivision

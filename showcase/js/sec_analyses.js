@@ -32,6 +32,10 @@
         return `<svg viewBox="0 0 ${W} ${H}">${body}</svg>`;
       case 106:
         return `<svg viewBox="0 0 ${W} ${H}">${axis}${curve(f((t) => 74 - 10 / Math.sqrt(Math.pow(1 - Math.pow(t / 0.35, 2), 2) + 0.004) * 0.5 - 4 / Math.sqrt(Math.pow(1 - Math.pow(t / 0.8, 2), 2) + 0.01) * 0.5, 0.02, 1, 200).map((p) => [p[0], Math.max(8, p[1])]), '#34d399')}</svg>`;
+      case 109:
+        body = axis + curve(f((t) => (t < 0.5 ? 70 - 34 * (1 - 0.2 * Math.exp(-6 * t)) * Math.min(1, t * 30) : 70 - 34 * 0.8 * Math.exp(-6 * (t - 0.5)) * (t < 0.52 ? 1 : 0.95)), 0, 1, 160), '#f87171') +
+          '<text x="96" y="16" fill="#8b9cc0" font-size="10">R/R₀ in time: creep</text>';
+        return `<svg viewBox="0 0 ${W} ${H}">${body}</svg>`;
       default:
         body = axis + curve(f((t) => { const u = 3 * t; const lam = u * (u - 1.2) * (u - 2.4); return 70 - 22 * lam; }, 0, 1, 120).map((p) => [p[0], Math.min(78, Math.max(8, p[1]))]), '#f59e42') +
           '<text x="60" y="16" fill="#8b9cc0" font-size="10">arc length through limit points</text>';
@@ -46,10 +50,11 @@
     { id: 105, name: 'Linear buckling', file: '—', out: 'DYNAMIC/BUCKLING_FACTORS.dat, modes', txt: 'Load factors λ and buckling modes from the geometric stiffness of the static state (including thermal pre-stress).' },
     { id: 106, name: 'Frequency response', file: 'FREQ_RESP.dat', out: 'DYNAMIC/FREQ_HISTORY.dat', txt: 'Harmonic response over a frequency range, with damping; coupled thermo-electro-mechanical fields.' },
     { id: 108, name: 'Geometrically nonlinear static', file: 'NL_INFO.dat', out: 'DYNAMIC/TIME_HISTORY.dat, STATIC/', txt: 'Total Lagrangian, Newton iterations; load control or Crisfield arc length through snap-through and snap-back; hyperelastic Neo-Hooke and Mooney–Rivlin materials (HYPER); MITC on the whole Green strain.' },
+    { id: 109, name: 'Piezoresistive (electric conduction)', file: 'NL_INFO.dat [TIME_RESP.dat]', out: 'DYNAMIC/RESISTANCE.dat, ELECTRODES.dat', txt: 'The nonlinear analysis with electric conduction: conductivity of filled polymers that changes with the strain (PZNET, PZZHI), metal electrodes (PZMET) and contacts, Joule heating; in time with viscoelastic materials (PRONY).' },
   ];
 
   // details and input of every analysis (User Guide, chapter "Time, buckling, frequency and nonlinear analyses")
-  const KW = { 101: 'STATIC', 103: 'MODAL', 104: 'TIME', 105: 'BUCKLING', 106: 'FREQUENCY', 108: 'NONLINEAR' };
+  const KW = { 101: 'STATIC', 103: 'MODAL', 104: 'TIME', 105: 'BUCKLING', 106: 'FREQUENCY', 108: 'NONLINEAR', 109: 'CONDUCTION' };
   const DETAIL = {
     101: {
       pts: ['Exact elimination of the constrained DOFs; PARDISO direct solver (symmetric, or non-symmetric monolithic with temperature).',
@@ -87,6 +92,13 @@
         'HYPER materials (Neo-Hooke, Mooney-Rivlin); MITC on the whole Green strain; output STRESS CAUCHY, PK2 or LINEAR.',
         'Page 11 animates load control and arc length step by step.'],
       extra: { name: 'NL_INFO.dat', text: '2                        technique: arc length\n100                      maximum number of steps\n30                       maximum iterations per step\n1.0D-8                   relative residual tolerance\n1                        output every n steps\n0 0 0 3.0                ds0 dsmin dsmax lambda_max\nSTRESS CAUCHY            (optional)', hl: [1, 6] },
+    },
+    109: {
+      pts: ['The Newton loop of 108 with the charge balance div J = 0, J = −K(E, T) grad φ, and the Joule heat as a source of the temperature; electric and thermal loads at their full value from step 0 (the unloaded state gives R₀).',
+        'Conduction laws: PZNET (tunnelling network of the filler), PZZHI (law of the thesis of Z. Wu), PZMET (metal electrodes); V-CONTACT for the contact resistance; MEASURE for four-wire readings.',
+        'With TIME_RESP.dat the steps are times and the loads follow its curve; PRONY materials relax and creep (quasi-linear viscoelasticity).',
+        'Page 12 shows the specimen of the thesis in creep and under a cyclic load.'],
+      extra: { name: 'TIME_RESP.dat', text: '0.0  0.1                 TI TF of the first step\n1                        NSTEP\n1                        output every step\n0                        extra output steps\n---\n2                        load records\nRAMP  0.0  1.0  1.0      load on in 1 s\nRAMP  150.0  151.0 -1.0  load off at 150 s\nSEGMENT  150.0  60\nSEGMENT  300.0  60', hl: [7, 8, 9, 10] },
     },
   };
 
